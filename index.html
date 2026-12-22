@@ -111,7 +111,7 @@ footer{text-align:center;padding:30px 0 50px;color:var(--muted);font-size:14px;b
 .grid .rv:nth-child(2){transition-delay:.08s}.grid .rv:nth-child(3){transition-delay:.16s}.grid .rv:nth-child(4){transition-delay:.24s}.grid .rv:nth-child(5){transition-delay:.32s}.grid .rv:nth-child(6){transition-delay:.4s}
 a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:50px;text-align:center}.lead{margin:0 auto}.row{justify-content:center}#menu{display:block}.ibtn#snowBtn{margin-left:auto}.links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--nav);backdrop-filter:blur(14px);padding:10px 16px;border-bottom:1px solid var(--line)}.links.open{display:flex}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}#snow,.lights,#loader{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}#snow,.lights{display:none}#loader{display:grid!important;opacity:1!important;visibility:visible!important}}
 
 /* ===== nâng cấp v2 ===== */
 body{font-family:"Be Vietnam Pro","Segoe UI",system-ui,Roboto,Arial,sans-serif;font-size:16px;-webkit-font-smoothing:antialiased}
@@ -192,7 +192,7 @@ section .card:hover{border-color:var(--ac)}
   <div class="flash"></div>
   <svg class="bolt b1" viewBox="0 0 60 200"><path d="M38 0 14 84h18L8 200l44-102H33L50 0z" fill="#fff"/></svg>
   <svg class="bolt b2" viewBox="0 0 60 200"><path d="M38 0 14 84h18L8 200l44-102H33L50 0z" fill="#fff"/></svg>
-  <div class="zin"><h1 data-t="Zin07">Zin07</h1><p>🎄 Giáng sinh 2026 🎄</p><div class="bar"><b></b></div><button type="button" id="enterSite" class="enter-site">🌏Vào Web</button><small class="enter-hint">🌏Nhấn nút, chạm màn hình hoặc nhấn phím bất kỳ để vào Webt</small></div>
+  <div class="zin"><h1 data-t="Zin07">Zin07</h1><p>🎄 Giáng sinh 2026 🎄</p><div class="bar"><b></b></div><button type="button" id="enterSite" class="enter-site">🌏Vào Web</button><small class="enter-hint">🌏Nhấn nút, chạm màn hình hoặc nhấn phím bất kỳ để vào Web</small></div>
 </div>
 <div class="aurora"><i></i><i></i><i></i></div>
 <canvas id="snow"></canvas>
@@ -291,7 +291,7 @@ section .card:hover{border-color:var(--ac)}
   </section>
 
   <section id="bao-loi">
-    <div class="rv"><span class="eyebrow">Contact</span><h2>Gặp lỗi? Nhắn cho Zin nhé</h2><p class="sub">Mô tả bạn đang làm gì và lỗi hiện ra sao (<strong>kèm ảnh chụp</strong> càng tốt), Zin sẽ sửa trong bản cập nhật sau.</p></div>
+    <div class="rv"><span class="eyebrow">Liên Hệ</span><h2>Gặp lỗi? Nhắn cho Zin nhé</h2><p class="sub">Mô tả bạn đang làm gì và lỗi hiện ra sao (<strong>kèm ảnh chụp</strong> càng tốt), Zin sẽ sửa trong bản cập nhật sau.</p></div>
     <div class="row rv">
       <a class="btn" href="https://discord.com/users/741648403515310171" target="_blank" rel="noopener">💬 Nhắn Zin07 trên Discord</a>
       <a class="btn alt" href="https://github.com/Zindanhthue/zintrans/issues" target="_blank" rel="noopener">🐞 Báo lỗi trên GitHub</a>
@@ -300,7 +300,7 @@ section .card:hover{border-color:var(--ac)}
 
   <section id="credit">
     <div class="credit rv">
-      <span class="eyebrow">Credit</span>
+      <span class="eyebrow">Bản Quyền</span>
       <div class="zn">Zin07</div>
       <p style="margin:0 0 20px;color:var(--muted)">Thiết kế, lập trình và tặng quà Giáng sinh 🎁<br><strong style="color:var(--c2)">Chúc mọi người một mùa Giáng sinh thật ấm áp!</strong></p>
       <a class="btn" href="https://discord.com/users/741648403515310171" target="_blank" rel="noopener">💬 Discord của Zin07</a>
@@ -356,7 +356,17 @@ var yerr={2:"Mã bài hát không hợp lệ",5:"Trình duyệt không phát đ�
 function say(t,ms){hint.textContent=t;hint.classList.add("show");if(ms)setTimeout(function(){hint.classList.remove("show")},ms)}
 function ui(on){dsc.classList.toggle("on",on);$("#discBtn").setAttribute("aria-pressed",on)}
 function isOn(){return au?!au.paused:!!(yp&&ready&&yp.getPlayerState()===1)}
-function play(){if(au){var q=au.play();if(q&&q.catch)q.catch(function(){})}else if(yp&&ready)yp.playVideo()}
+function play(){
+    if(au){
+        var q=au.play();
+        if(q&&q.catch)q.catch(function(){
+            pend=true;
+            say("🎵 Trình duyệt đang chặn phát nhạc. Chạm màn hình một lần nữa để phát.",7000);
+        });
+    }else if(yp&&ready){
+        try{yp.playVideo()}catch(e){pend=true}
+    }
+}
 function pause(){if(au)au.pause();else if(yp&&ready)yp.pauseVideo()}
 function arm(){setTimeout(function(){if(want&&!isOn()){pend=true;say("🎵 Chạm vào bất kỳ đâu để bật nhạc")}},1200)}
 if (AUDIO_SRC) {
@@ -392,8 +402,29 @@ onError:function(e){ui(false);say(yerr[e.data]||"Không phát được nhạc (l
 var ytS=document.createElement("script");ytS.src="https://www.youtube.com/iframe_api";ytS.async=true;document.head.appendChild(ytS);
 setTimeout(function(){if(!ready&&want)say("Không tải được trình phát YouTube, kiểm tra mạng hoặc tắt phần chặn quảng cáo",9000)},9000)}
 if(!AUDIO_SRC)initYT();
-function enterWebsite(e){if(gone)return;if(e&&e.type==="keydown"&&(e.key==="Tab"||e.key==="Shift"||e.key==="Control"||e.key==="Alt"))return;if(e&&e.preventDefault)e.preventDefault();want=true;store("zm","1");hide();if(au){play()}else if(yp&&ready){play()}else{pend=true;initYT();} }
-if(loader){loader.addEventListener("pointerdown",enterWebsite);loader.addEventListener("keydown",enterWebsite);$("#enterSite").addEventListener("click",enterWebsite);}
+function enterWebsite(e){
+    if(gone)return;
+    if(e&&e.type==="keydown"&&(e.key==="Tab"||e.key==="Shift"||e.key==="Control"||e.key==="Alt"))return;
+    if(e&&e.preventDefault)e.preventDefault();
+
+    // Gọi play() ngay trong thao tác chạm/click của người dùng,
+    // trước khi đóng màn hình chào để trình duyệt nhận diện user gesture.
+    want=true;
+    store("zm","1");
+    if(au){
+        play();
+    }else if(yp&&ready){
+        play();
+    }else{
+        pend=true;
+        initYT();
+    }
+    hide();
+}
+if(loader){
+    loader.addEventListener("pointerdown",enterWebsite);
+    loader.addEventListener("keydown",enterWebsite);
+}
 ["pointerdown","keydown","touchend"].forEach(function(n){addEventListener(n,function(e){if(pend&&want&&!(e.target.closest&&e.target.closest("#disc"))){pend=false;play()}},{passive:true})});
 $("#discBtn").onclick=function(){if(!ready)return say("Đang tải nhạc...",2500);if(isOn()){want=false;pause();store("zm","0")}else{want=true;pend=false;store("zm","1");play()}};
 if(matchMedia("(hover:hover)").matches&&!reduce){
