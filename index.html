@@ -339,7 +339,7 @@ async function loop(){while(true){var p=pairs[pi++%pairs.length];demo.className=
 loop();
 
 var YT_ID="KhqNTjbQ71A",AUDIO_SRC="nhac.mp3",yp=null,au=null,dsc=$("#disc"),hint=$("#discHint"),want=store("zm")!=="0",pend=false,ready=false;
-/* Phát file nhac.mp3 đặt cạnh index.html. Không có file thì tự chuyển sang YouTube. */
+/* Muốn phát file nhạc riêng: để file cạnh index.html và đặt AUDIO_SRC="nhac.mp3" */
 var yerr={2:"Mã bài hát không hợp lệ",5:"Trình duyệt không phát được bài này",100:"Video đã bị xóa hoặc để riêng tư",101:"Chủ video không cho nhúng bài này",150:"Chủ video không cho nhúng bài này",153:"Hãy mở web bằng đường dẫn https://, không mở thẳng file"};
 function say(t,ms){hint.textContent=t;hint.classList.add("show");if(ms)setTimeout(function(){hint.classList.remove("show")},ms)}
 function ui(on){dsc.classList.toggle("on",on);$("#discBtn").setAttribute("aria-pressed",on)}
@@ -349,15 +349,14 @@ function pause(){if(au)au.pause();else if(yp&&ready)yp.pauseVideo()}
 function arm(){setTimeout(function(){if(want&&!isOn()){pend=true;say("🎵 Chạm vào bất kỳ đâu để bật nhạc")}},1200)}
 if(AUDIO_SRC){au=new Audio(AUDIO_SRC);au.loop=true;au.volume=.6;ready=true;
 au.onplay=function(){pend=false;hint.classList.remove("show");ui(true)};au.onpause=function(){ui(false)};
-au.onerror=function(){au=null;ready=false;initYT()};if(want){play();arm()}}
-function initYT(){
+au.onerror=function(){say("Không tìm thấy file nhạc "+AUDIO_SRC,8000)};if(want){play();arm()}}
+else{
 window.onYouTubeIframeAPIReady=function(){yp=new YT.Player("ytp",{width:200,height:200,videoId:YT_ID,playerVars:{autoplay:want?1:0,loop:1,playlist:YT_ID,controls:0,playsinline:1,rel:0,modestbranding:1,origin:/^https?:/.test(location.origin)?location.origin:undefined},events:{
 onReady:function(){ready=true;yp.setVolume(60);if(want){play();arm()}},
 onStateChange:function(e){var on=e.data===1;ui(on);if(on){pend=false;hint.classList.remove("show")}if(e.data===0)play()},
 onError:function(e){ui(false);say(yerr[e.data]||"Không phát được nhạc (lỗi "+e.data+")",9000)}}})};
 var ytS=document.createElement("script");ytS.src="https://www.youtube.com/iframe_api";ytS.async=true;document.head.appendChild(ytS);
 setTimeout(function(){if(!ready&&want)say("Không tải được trình phát YouTube, kiểm tra mạng hoặc tắt phần chặn quảng cáo",9000)},9000)}
-if(!AUDIO_SRC)initYT();
 ["pointerdown","keydown","touchend"].forEach(function(n){addEventListener(n,function(e){if(pend&&want&&!(e.target.closest&&e.target.closest("#disc"))){pend=false;play()}},{passive:true})});
 $("#discBtn").onclick=function(){if(!ready)return say("Đang tải nhạc...",2500);if(isOn()){want=false;pause();store("zm","0")}else{want=true;pend=false;store("zm","1");play()}};
 if(matchMedia("(hover:hover)").matches&&!reduce){
