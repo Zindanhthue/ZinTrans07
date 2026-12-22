@@ -6,7 +6,7 @@
 
 <a href="https://zindanhthue.github.io/ZinTrans07/"><img src="https://img.shields.io/badge/%F0%9F%8E%81_V%C3%80O_WEBSITE_ZINTRANS_%F0%9F%8E%81-c8102e?style=for-the-badge" alt="Vào website ZinTrans" height="52"></a>
 
-⬇️ [**Tải cho Windows**](https://github.com/Zindanhthue/zintrans/releases/download/v1.0.0/ZinTrans_Setup.exe) &nbsp;·&nbsp; 💬 [**Liên hệ Zin07**](https://discord.com/users/741648403515310171)
+⬇️ [**Vào Web Tải**]([https://github.com/Zindanhthue/zintrans/releases/download/v1.0.0/ZinTrans_Setup.exe](https://zindanhthue.github.io/ZinTrans07/)) &nbsp;·&nbsp; 💬 [**Liên hệ Zin07**](https://discord.com/users/741648403515310171)
 
 <img src="divider.svg" width="100%" alt="">
 
