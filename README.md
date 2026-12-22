@@ -1,4 +1,4 @@
-# ZinTrans
+# ✦ ZinTrans
 
 \<p align="center">   \<strong>A modern web experience by Zin07.\</strong>   \<br />   Clean design. Smooth interactions. Built for simplicity. \</p>
 
